@@ -6,16 +6,47 @@ import edu.masanz.da.ut4.vista.consola.GUI;
 
 public class Nivel {
 
-    public Nivel(String titulo, String nivel, int numNivel) {
+    private String titulo;
+    private int numNivel;
+    private String nivelInicial;
+    private String nivelActual;
+    private Personaje personaje;
+
+
+    public Nivel(String titulo, String nivel, int numNivel) throws RuntimeException {
+
+        this.titulo = titulo;
+        this.numNivel = numNivel;
+        this.nivelInicial = nivel;
+        this.nivelActual = nivel;
+
+        this.personaje = buscarPersonaje();
+        if (this.personaje == null){
+            throw new RuntimeException("NO CONTIENE PERSONAJE(" + Const.JUGADOR + ")");
+        }
     }
 
     public Personaje buscarPersonaje() {
-        Personaje p1 = new Personaje(0,0);
-        return p1;
+
+        for (int fila = 0; fila < getFilas(); fila++) {
+            for (int columna = 0; columna < getColumnas(); columna++) {
+                if (Const.JUGADOR.equals(obtenerCasilla(fila, columna))){
+                    return new Personaje(fila, columna);
+                }
+            }
+        }
+        return null;
     }
 
     public String obtenerCasilla(int fila, int columna) {
-        return "";
+
+        if (!contiene(fila,columna)) {
+        return null;
+        }
+        
+        int posicion = fila * (getColumnas() + 1) + columna;
+        return nivelActual.substring(posicion, posicion + 1);
+
     }
 
     public void modificarCasilla(int fila, int columna, String casilla) {
