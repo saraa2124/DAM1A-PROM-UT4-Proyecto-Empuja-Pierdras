@@ -7,5 +7,7 @@ import edu.masanz.da.ut4.vista.consola.GUI;
 public class MainConsola {
 
     public static void main(String[] args) {
+
+        GUI.mostrarMenu();
     }
 }
