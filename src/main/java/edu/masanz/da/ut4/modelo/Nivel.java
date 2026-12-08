@@ -43,13 +43,27 @@ public class Nivel {
         if (!contiene(fila,columna)) {
         return null;
         }
-        
-        int posicion = fila * (getColumnas() + 1) + columna;
-        return nivelActual.substring(posicion, posicion + 1);
+        int poscicion = fila * (getColumnas() + 1) + columna;
+
+        return  nivelActual.substring(poscicion, poscicion+1);
 
     }
 
     public void modificarCasilla(int fila, int columna, String casilla) {
+
+    if (fila >= 0 && fila < getFilas() && columna >= 0 && columna < getColumnas()){
+
+        int poscicion = fila * (getColumnas() + 1) + columna;
+
+        String inicio = nivelActual.substring(0, poscicion);
+        String ultimo = nivelActual.substring(poscicion +1 );
+
+        nivelActual = inicio + casilla +ultimo;
+
+    }
+
+
+
     }
 
     public boolean contiene(int fila, int columna) {
