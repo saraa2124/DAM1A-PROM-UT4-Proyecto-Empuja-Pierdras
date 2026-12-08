@@ -83,15 +83,58 @@ public class Nivel {
     }
 
     public int getColumnas() {
-        return 0;
+
+        int contador =0;
+        for (int i = 0; i < nivelActual.length(); i++) {
+            if (nivelActual.charAt(i) == '\n'){
+                break;
+            }
+            contador++;
+        }
+
+        return contador;
 
     }
-
+//Devuelve true cuando no queda ninguna casilla P en el tablero actual.
     public boolean estaTerminada() {
-        return false;
+        return !nivelActual.contains(Const.JUGADOR);
     }
 
+    //Realiza un desplazamiento o un empuje según las reglas descritas.
+    // Devuelve true si se realiza y false si se rechaza.
+    // También rechaza null, direcciones distintas de W/A/S/D y movimientos con el nivel terminado.
+    // Una cadena como DD no representa dos movimientos.
     public boolean mover(String accion) {
+
+        int fila= personaje.getFila();
+        int columna = personaje.getColumna();
+
+        if (accion == null){
+            return false;
+        }
+
+        if (estaTerminada()){
+            return false;
+        }
+
+        accion = accion.toUpperCase();
+        if (accion.equals("W")|| accion.equals("S")|| accion.equals("D")|| accion.equals("A") ){
+        switch (accion){
+            case "W"-> fila -= 1;
+            case "D" -> columna += 1;
+            case "S" -> fila += 1;
+            case "A" -> columna -= 1;
+            default -> {
+                return false;
+            }
+
+        }
+            personaje.setFila(fila);
+            personaje.setColumna(columna);
+        return true;
+        }
+
+
         return false;
     }
 
