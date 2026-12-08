@@ -21,7 +21,7 @@ public class Nivel {
         this.nivelActual = nivel;
 
         this.personaje = buscarPersonaje();
-        if (this.personaje == null){
+        if (this.personaje == null) {
             throw new RuntimeException("NO CONTIENE PERSONAJE(" + Const.JUGADOR + ")");
         }
     }
@@ -30,7 +30,7 @@ public class Nivel {
 
         for (int fila = 0; fila < getFilas(); fila++) {
             for (int columna = 0; columna < getColumnas(); columna++) {
-                if (Const.JUGADOR.equals(obtenerCasilla(fila, columna))){
+                if (Const.JUGADOR.equals(obtenerCasilla(fila, columna))) {
                     return new Personaje(fila, columna);
                 }
             }
@@ -40,53 +40,52 @@ public class Nivel {
 
     public String obtenerCasilla(int fila, int columna) {
 
-        if (!contiene(fila,columna)) {
-        return null;
+        if (!contiene(fila, columna)) {
+            return null;
         }
         int poscicion = fila * (getColumnas() + 1) + columna;
 
-        return  nivelActual.substring(poscicion, poscicion+1);
+        return nivelActual.substring(poscicion, poscicion + 1);
 
     }
 
     public void modificarCasilla(int fila, int columna, String casilla) {
 
-    if (fila >= 0 && fila < getFilas() && columna >= 0 && columna < getColumnas()){
+        if (fila >= 0 && fila < getFilas() && columna >= 0 && columna < getColumnas()) {
 
-        int poscicion = fila * (getColumnas() + 1) + columna;
+            int poscicion = fila * (getColumnas() + 1) + columna;
 
-        String inicio = nivelActual.substring(0, poscicion);
-        String ultimo = nivelActual.substring(poscicion +1 );
+            String inicio = nivelActual.substring(0, poscicion);
+            String ultimo = nivelActual.substring(poscicion + 1);
 
-        nivelActual = inicio + casilla +ultimo;
+            nivelActual = inicio + casilla + ultimo;
 
-    }
-
+        }
 
 
     }
 
     public boolean contiene(int fila, int columna) {
-        return !(fila < 0 || columna < 0 ||fila >= getFilas() || columna >= getColumnas());
+        return !(fila < 0 || columna < 0 || fila >= getFilas() || columna >= getColumnas());
     }
 
     public int getFilas() {
         int contador = 0;
         for (int i = 0; i < nivelActual.length(); i++) {
-           if (nivelActual.charAt(i) == '\n'){
-               contador++;
-           }
+            if (nivelActual.charAt(i) == '\n') {
+                contador++;
+            }
         }
 
-        return contador+1;
+        return contador + 1;
 
     }
 
     public int getColumnas() {
 
-        int contador =0;
+        int contador = 0;
         for (int i = 0; i < nivelActual.length(); i++) {
-            if (nivelActual.charAt(i) == '\n'){
+            if (nivelActual.charAt(i) == '\n') {
                 break;
             }
             contador++;
@@ -95,43 +94,44 @@ public class Nivel {
         return contador;
 
     }
-//Devuelve true cuando no queda ninguna casilla P en el tablero actual.
+
+    //Devuelve true cuando no queda ninguna casilla P en el tablero actual.
     public boolean estaTerminada() {
         return !nivelActual.contains(Const.JUGADOR);
     }
 
-    //Realiza un desplazamiento o un empuje según las reglas descritas.
+    //  Realiza un desplazamiento o un empuje según las reglas descritas.
     // Devuelve true si se realiza y false si se rechaza.
-    // También rechaza null, direcciones distintas de W/A/S/D y movimientos con el nivel terminado.
-    // Una cadena como DD no representa dos movimientos.
+    // TODO También rechaza null, direcciones distintas de W/A/S/D y movimientos con el nivel terminado.
+    // TODO Una cadena como DD no representa dos movimientos.
     public boolean mover(String accion) {
 
-        int fila= personaje.getFila();
+        int fila = personaje.getFila();
         int columna = personaje.getColumna();
 
-        if (accion == null){
+        if (accion == null) {
             return false;
         }
 
-        if (estaTerminada()){
+        if (estaTerminada()) {
             return false;
         }
 
         accion = accion.toUpperCase();
-        if (accion.equals("W")|| accion.equals("S")|| accion.equals("D")|| accion.equals("A") ){
-        switch (accion){
-            case "W"-> fila -= 1;
-            case "D" -> columna += 1;
-            case "S" -> fila += 1;
-            case "A" -> columna -= 1;
-            default -> {
-                return false;
-            }
+        if (accion.equals("W") || accion.equals("S") || accion.equals("D") || accion.equals("A")) {
+            switch (accion) {
+                case "W" -> fila -= 1;
+                case "D" -> columna += 1;
+                case "S" -> fila += 1;
+                case "A" -> columna -= 1;
+                default -> {
+                    return false;
+                }
 
-        }
+            }
             personaje.setFila(fila);
             personaje.setColumna(columna);
-        return true;
+            return true;
         }
 
 
