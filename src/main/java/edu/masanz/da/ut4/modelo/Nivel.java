@@ -67,11 +67,18 @@ public class Nivel {
     }
 
     public boolean contiene(int fila, int columna) {
-        return false;
+        return !(fila < 0 || columna < 0 ||fila >= getFilas() || columna >= getColumnas());
     }
 
     public int getFilas() {
-        return 0;
+        int contador = 0;
+        for (int i = 0; i < nivelActual.length(); i++) {
+           if (nivelActual.charAt(i) == '\n'){
+               contador++;
+           }
+        }
+
+        return contador+1;
 
     }
 
