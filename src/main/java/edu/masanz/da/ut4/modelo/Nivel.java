@@ -69,6 +69,8 @@ public class Nivel {
         return !(fila < 0 || columna < 0 || fila >= getFilas() || columna >= getColumnas());
     }
 
+    //Obtiene la cantidad de filas del texto del nivel.
+    // En los datos proporcionados, cada fila termina en un salto de línea.
     public int getFilas() {
         int contador = 0;
         for (int i = 0; i < nivelActual.length(); i++) {
@@ -80,7 +82,7 @@ public class Nivel {
         return contador + 1;
 
     }
-
+//	Obtiene la anchura de la primera fila, sin contar su salto de línea.
     public int getColumnas() {
 
         int contador = 0;
@@ -100,24 +102,34 @@ public class Nivel {
         return !nivelActual.contains(Const.JUGADOR);
     }
 
-    //  Realiza un desplazamiento o un empuje según las reglas descritas.
+    // TODO Realiza un desplazamiento o un empuje según las reglas descritas.
     // Devuelve true si se realiza y false si se rechaza.
-    // TODO También rechaza null, direcciones distintas de W/A/S/D y movimientos con el nivel terminado.
-    // TODO Una cadena como DD no representa dos movimientos.
+    //  También rechaza null, direcciones distintas de W/A/S/D y movimientos con el nivel terminado.
+    //  Una cadena como DD no representa dos movimientos.
     public boolean mover(String accion) {
 
         int fila = personaje.getFila();
         int columna = personaje.getColumna();
 
+        //También rechaza null
         if (accion == null) {
             return false;
         }
-
+        // movimientos con el nivel terminado
         if (estaTerminada()) {
             return false;
         }
 
+        // Una cadena como DD no representa dos movimientos
+        if (accion.length() > 1){
+            return false;
+        }
+
         accion = accion.toUpperCase();
+
+        //direcciones distintas de W/A/S/D
+
+       //TODO Realiza un desplazamiento o un empuje según las reglas descritas
         if (accion.equals("W") || accion.equals("S") || accion.equals("D") || accion.equals("A")) {
             switch (accion) {
                 case "W" -> fila -= 1;
@@ -127,13 +139,11 @@ public class Nivel {
                 default -> {
                     return false;
                 }
-
             }
             personaje.setFila(fila);
             personaje.setColumna(columna);
             return true;
         }
-
 
         return false;
     }
